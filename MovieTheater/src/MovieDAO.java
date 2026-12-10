@@ -5,12 +5,12 @@ public class MovieDAO {
 
     public List<Object[]> getMoviesWithHalls() throws SQLException {
         String sql = "SELECT MovieTitle, Genre, Duration, AgeRestriction, Rating, ScreeningTime, HallNumber " +
-                     "FROM Screenings ORDER BY MovieTitle, HallNumber";
+                "FROM Screenings ORDER BY MovieTitle, HallNumber";
         Map<String, Object[]> movieMap = new LinkedHashMap<>();
 
         try (Connection conn = DBConnection.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 String title = rs.getString("MovieTitle");
@@ -23,7 +23,7 @@ public class MovieDAO {
 
                 String key = title + "|" + time;
                 if (!movieMap.containsKey(key)) {
-                    movieMap.put(key, new Object[]{
+                    movieMap.put(key, new Object[] {
                             title, genre, duration + " мин.", age + "+", rating, time, hall
                     });
                 } else {
@@ -42,8 +42,8 @@ public class MovieDAO {
         String sql = "SELECT DISTINCT MovieTitle FROM Screenings ORDER BY MovieTitle";
 
         try (Connection conn = DBConnection.getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
                 titles.add(rs.getString("MovieTitle"));
@@ -52,13 +52,12 @@ public class MovieDAO {
         return titles;
     }
 
-    // Извлича часовете на излъчване за конкретен филм
     public List<String> getShowtimesForMovie(String movieTitle) throws SQLException {
         Set<String> times = new LinkedHashSet<>();
         String sql = "SELECT DISTINCT ScreeningTime FROM Screenings WHERE MovieTitle = ? ORDER BY ScreeningTime";
 
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, movieTitle);
             try (ResultSet rs = pstmt.executeQuery()) {
@@ -78,7 +77,7 @@ public class MovieDAO {
     public Screening getMovieDefaults(String movieTitle) throws SQLException {
         String sql = "SELECT TOP 1 * FROM Screenings WHERE MovieTitle = ?";
         try (Connection conn = DBConnection.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
 
             pstmt.setString(1, movieTitle);
             try (ResultSet rs = pstmt.executeQuery()) {
@@ -88,16 +87,14 @@ public class MovieDAO {
                             rs.getString("Genre"),
                             rs.getDouble("Duration"),
                             rs.getInt("AgeRestriction"),
-                            rs.getDouble("Rating")
-                    );
+                            rs.getDouble("Rating"));
                     return new Screening(
                             rs.getInt("ID"),
                             movie,
                             rs.getString("ScreeningTime"),
                             rs.getInt("HallNumber"),
                             rs.getString("CustomerName"),
-                            rs.getInt("SeatsCount")
-                    );
+                            rs.getInt("SeatsCount"));
                 }
             }
         }
