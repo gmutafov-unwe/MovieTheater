@@ -55,23 +55,12 @@ public class MoviesTabPanel extends JPanel {
         });
 
         add(new JScrollPane(table), BorderLayout.CENTER);
-
-        JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 5));
-        JLabel lblHint = new JLabel("Съвет: Десен клик или двоен клик върху филм за резервация.");
-        JButton btnRefresh = new JButton("Обнови филмите (SELECT)");
-        btnRefresh.addActionListener(e -> mainFrame.refreshAllTabs());
-
-        bottomPanel.add(lblHint);
-        bottomPanel.add(btnRefresh);
-        add(bottomPanel, BorderLayout.SOUTH);
     }
 
     private void createContextMenu() {
         popupMenu = new JPopupMenu();
 
         JMenuItem itemReserve = new JMenuItem("Направи резервация за този филм");
-        JMenuItem itemRefresh = new JMenuItem("Обнови списъка (SELECT)");
-
         itemReserve.addActionListener(e -> {
             int row = table.getSelectedRow();
             if (row != -1) {
@@ -80,11 +69,7 @@ public class MoviesTabPanel extends JPanel {
             }
         });
 
-        itemRefresh.addActionListener(e -> mainFrame.refreshAllTabs());
-
         popupMenu.add(itemReserve);
-        popupMenu.addSeparator();
-        popupMenu.add(itemRefresh);
     }
 
     private void handleMouseEvent(MouseEvent e) {

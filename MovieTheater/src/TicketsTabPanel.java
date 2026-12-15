@@ -56,12 +56,9 @@ public class TicketsTabPanel extends JPanel {
         add(new JScrollPane(table), BorderLayout.CENTER);
 
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 5));
-        JLabel lblHint = new JLabel("Съвет: Десен клик върху резервация за редакция или изтриване.");
         JButton btnDeleteSelected = new JButton("Изтрий избраната");
-
         btnDeleteSelected.addActionListener(e -> mainFrame.deleteSelectedScreening());
 
-        bottomPanel.add(lblHint);
         bottomPanel.add(btnDeleteSelected);
         add(bottomPanel, BorderLayout.SOUTH);
     }
